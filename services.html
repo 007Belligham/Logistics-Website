@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - SwiftLogistics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 37, 64, 0.8), rgba(10, 37, 64, 0.8)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 8rem 0 4rem;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .services-full-grid {
+            padding: 5rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-full-card {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+
+        .service-full-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        
+        .service-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-features {
+            margin: 1.5rem 0;
+            list-style: none;
+        }
+
+        .service-features li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .service-features li i {
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-cube"></i> Swift<span>Logistics</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="tracking.html">Tracking</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="contact.html" class="btn btn-primary">Get Quote</a>
+            <div class="mobile-toggle"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Our Logistics Solutions</h1>
+            <p>Comprehensive shipping services tailored to your supply chain.</p>
+        </div>
+    </div>
+
+    <section class="container">
+        <div class="services-full-grid">
+            
+            <div class="service-full-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1559297434-fae8a1916a79?q=80&w=2070');"></div>
+                <div class="service-content">
+                    <h3>Air Freight</h3>
+                    <p>When time is critical, our air freight services ensure your cargo reaches its destination safely and on schedule.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Express Delivery</li>
+                        <li><i class="fa-solid fa-check"></i> Door-to-Door Service</li>
+                        <li><i class="fa-solid fa-check"></i> Cargo Insurance</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline" style="border-color: var(--primary); color: var(--primary); align-self: start; margin-top: auto;">Request Quote</a>
+                </div>
+            </div>
+
+            <div class="service-full-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1494412574643-35d324698420?q=80&w=2064');"></div>
+                <div class="service-content">
+                    <h3>Ocean Freight</h3>
+                    <p>Cost-effective solutions for large volumes. We offer Full Container Load (FCL) and Less than Container Load (LCL).</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Global Port Coverage</li>
+                        <li><i class="fa-solid fa-check"></i> Customs Clearance</li>
+                        <li><i class="fa-solid fa-check"></i> Container Tracking</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline" style="border-color: var(--primary); color: var(--primary); align-self: start; margin-top: auto;">Request Quote</a>
+                </div>
+            </div>
+
+            <div class="service-full-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070');"></div>
+                <div class="service-content">
+                    <h3>Warehousing & Distribution</h3>
+                    <p>State-of-the-art warehousing facilities to manage your inventory with precision and efficiency.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> Inventory Management</li>
+                        <li><i class="fa-solid fa-check"></i> Order Fulfillment</li>
+                        <li><i class="fa-solid fa-check"></i> Climate Control</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline" style="border-color: var(--primary); color: var(--primary); align-self: start; margin-top: auto;">Request Quote</a>
+                </div>
+            </div>
+
+            <div class="service-full-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1601628828688-632f38a5a7d0?q=80&w=2018');"></div>
+                <div class="service-content">
+                    <h3>Land Transport</h3>
+                    <p>Reliable road and rail transport for domestic and cross-border logistics.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> FTL & LTL Trucking</li>
+                        <li><i class="fa-solid fa-check"></i> Rail Freight</li>
+                        <li><i class="fa-solid fa-check"></i> GPS Fleet Tracking</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline" style="border-color: var(--primary); color: var(--primary); align-self: start; margin-top: auto;">Request Quote</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer same as index -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo">Swift<span>Logistics</span></div>
+                    <p style="margin-top: 1rem; color: #8898aa;">Delivering excellence one package at a time.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="tracking.html">Tracking</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 SwiftLogistics. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

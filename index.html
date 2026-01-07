@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftLogistics | Global Shipping Solutions</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-cube"></i> Swift<span>Logistics</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="tracking.html">Tracking</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <a href="contact.html" class="btn btn-primary">Get Quote</a>
+            <div class="mobile-toggle"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Seamless Global Shipping Solutions</h1>
+                <p>We deliver your packages across the globe with speed, security, and precision. Experience the future of logistics today.</p>
+                <div class="hero-btns">
+                    <a href="services.html" class="btn btn-primary">Explore Services</a>
+                    <a href="contact.html" class="btn btn-outline">Contact Us</a>
+                </div>
+            </div>
+            
+            <!-- Quick Track -->
+            <div class="tracking-wrapper">
+                <div class="tracking-box">
+                    <i class="fa-solid fa-location-dot" style="color: var(--primary); font-size: 1.2rem;"></i>
+                    <input type="text" placeholder="Enter your tracking ID (e.g., SWIFT-123)">
+                    <button onclick="window.location.href='tracking.html'">Track Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Highlights -->
+    <section class="services-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premium Services</h2>
+                <p>Tailored logistic solutions to meet your business needs.</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                    <h3>Air Freight</h3>
+                    <p>Fastest delivery for time-sensitive shipments. Global reach with premium carriers.</p>
+                    <a href="services.html" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-ship"></i></div>
+                    <h3>Ocean Freight</h3>
+                    <p>Cost-effective solutions for large cargo. FCL and LCL options available worldwide.</p>
+                    <a href="services.html" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-warehouse"></i></div>
+                    <h3>Warehousing</h3>
+                    <p>Secure storage and inventory management in strategic locations across the globe.</p>
+                    <a href="services.html" class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section style="background: var(--primary); padding: 5rem 0; color: #fff; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Ship?</h2>
+            <p style="margin-bottom: 2rem; opacity: 0.8; font-size: 1.1rem;">Get a competitive quote for your next shipment in minutes.</p>
+            <a href="contact.html" class="btn btn-primary" style="background: var(--accent); color: var(--primary);">Get A Free Quote</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo">Swift<span>Logistics</span></div>
+                    <p style="margin-top: 1rem; color: #8898aa;">Delivering excellence one package at a time. Your trusted partner in global logistics.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Air Freight</a></li>
+                        <li><a href="#">Ocean Freight</a></li>
+                        <li><a href="#">Road Transport</a></li>
+                        <li><a href="#">Warehousing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-envelope"></i> info@swiftlogistics.com</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Shipping Lane, Logistics City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2024 SwiftLogistics. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Shipment - SwiftLogistics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(10, 37, 64, 0.9), rgba(10, 37, 64, 0.9)), url('https://images.unsplash.com/photo-1566576912904-800417dbf123?q=80&w=2070');
+            background-size: cover;
+            padding: 8rem 0 4rem;
+            color: #fff;
+            text-align: center;
+        }
+
+        .tracking-interface {
+            max-width: 800px;
+            margin: -3rem auto 5rem;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .tracking-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tracking-form input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .tracking-form input:focus {
+            border-color: var(--primary);
+        }
+
+        .tracking-form button {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tracking-form button:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            display: none; /* Hidden by default */
+        }
+        
+        .timeline.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e0e0e0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.4rem;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid #e0e0e0;
+            z-index: 2;
+        }
+
+        .timeline-item.completed .timeline-dot {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .timeline-item.current .timeline-dot {
+            border-color: var(--primary);
+            background: #fff;
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-status {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .timeline-location {
+            color: #666;
+            margin-top: 0.2rem;
+        }
+        
+        .shipment-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .info-box h4 { font-size: 0.9rem; color: #888; }
+        .info-box p { font-weight: 600; color: var(--primary); margin-top: 0.3rem; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(10, 37, 64, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(10, 37, 64, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(10, 37, 64, 0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-cube"></i> Swift<span>Logistics</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="tracking.html" class="active">Tracking</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="contact.html" class="btn btn-primary">Get Quote</a>
+            <div class="mobile-toggle"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Track Your Shipment</h1>
+            <p>Real-time updates for your domestic and international packages.</p>
+        </div>
+    </div>
+
+    <section class="container">
+        <div class="tracking-interface">
+            <div class="tracking-form">
+                <input type="text" id="trackingInput" placeholder="Enter Tracking Number (e.g. SWIFT-123)" value="SWIFT-123">
+                <button id="trackBtn">Track</button>
+            </div>
+
+            <div id="trackingResult" style="display: none;">
+                <div class="shipment-info">
+                    <div class="info-box">
+                        <h4>Status</h4>
+                        <p id="statusText">In Transit</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>Estimated Delivery</h4>
+                        <p id="deliveryDate">Oct 24, 2024</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>Origin > Destination</h4>
+                        <p id="routeText">New York > London</p>
+                    </div>
+                </div>
+
+                <div class="timeline active">
+                    <!-- Delivered (Future) -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Pending</div>
+                        <div class="timeline-status">Delivered</div>
+                        <div class="timeline-location">London, UK</div>
+                    </div>
+
+                    <!-- In Transit (Current) -->
+                    <div class="timeline-item current">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Oct 22, 14:30</div>
+                        <div class="timeline-status">In Transit</div>
+                        <div class="timeline-location">Arrived at Hub, Paris</div>
+                    </div>
+
+                    <!-- Departed -->
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Oct 21, 09:15</div>
+                        <div class="timeline-status">Departed</div>
+                        <div class="timeline-location">JFK Airport, New York</div>
+                    </div>
+
+                    <!-- Picked Up -->
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Oct 20, 16:00</div>
+                        <div class="timeline-status">Picked Up</div>
+                        <div class="timeline-location">Brooklyn, NY</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="loading" style="display: none; text-align: center; color: var(--primary);">
+                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem;"></i>
+                <p style="margin-top: 1rem;">Locating shipment...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer same as index -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo">Swift<span>Logistics</span></div>
+                    <p style="margin-top: 1rem; color: #8898aa;">Delivering excellence one package at a time.</p>
+                </div>
+                <!-- ... footer links ... -->
+            </div>
+            <div class="copyright">
+                &copy; 2024 SwiftLogistics. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
